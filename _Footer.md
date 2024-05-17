@@ -1,0 +1,1 @@
+_Please cite our paper [bibtex](https://github.com/architecture-research-group/gem5-dpdk-setup?tab=readme-ov-file#citation) if you are using any part of the code for your project or research._
