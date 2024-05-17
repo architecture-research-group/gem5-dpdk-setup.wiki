@@ -11,19 +11,51 @@ _If you are running this natively and not using vscode devcontainer, set environ
 
 ### Step 2 
 
-Disk image should have been set up already.  but you can rebuild the disk image by following the steps below:
+The current implementation uses buildroot version `2022.02.8`. Ensure to set the environment variables `GIT_ROOT` and `RTE_SDK` appropriately.
 
-If you cannot build gem5 disk image in the devcontainer, consider installing multipass and building the disk image there. Once you have multipass installed, start the application to spin up a virtual instance of Ubuntu. Note, this was tested in Apple Silicon (rainier). The current implementation uses buildroot version `2022.02.8`. Ensure to set the environment variables `GIT_ROOT` and `RTE_SDK` appropriately.
+Disk image should have been set up already. If you need to add new benchmarks or applications, rebuild the disk image:
+
+#### Using a vscode devcontainer
+***
+
+* **step2a**: change directory to the pre-installed buildroot-2022.02.8 directory in the devcontainer
+```
+cd /buildroot
+```
+* **step2b**: add new package to the buildroot diskimage. This can be done by following the buildroot manual ([chapter 18](https://buildroot.org/downloads/manual/manual.pdf))
+  * `Add new package source to $GIT_ROOT/buildroot/package dir`
+  * `Next, modify $GIT_ROOT/buildroot/Config.in and $GIT_ROOT/buildroot/configs/gem5_defconfig appropriately`
+
+* **step2c**: after adding new package, make the disk image
+```
+make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
+```
+* **step2d**: copy the created disk image to the `$GIT_ROOT` directory 
+```
+cp /buildroot/output/images/vmlinux $GIT_ROOT/resources/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources/ 
+```
+#### Using native liinux
+
+_If you cannot build gem5 disk image in the devcontainer, you consider installing [multipass](https://multipass.run/) and building the disk image there. Once you have multipass installed, start the application to spin up a virtual instance of Ubuntu._
+
+* **step2a**: clone buildroot source
 
 ```
 git clone https://git.busybox.net/buildroot -b 2022.02.8  #skip this command if running in vscode devcontainer
 ```
+* **step2b**: change directory to the newly-installed buildroot-2022.02.8 directory
 ```
-cd /buildroot
+cd buildroot
 ```
+* **step2c**: add new package to the buildroot diskimage. This can be done by following the buildroot manual ([chapter 18](https://buildroot.org/downloads/manual/manual.pdf))
+  * `Add new package source to $GIT_ROOT/buildroot/package dir`
+  * `Next, modify $GIT_ROOT/buildroot/Config.in and $GIT_ROOT/buildroot/configs/gem5_defconfig appropriately`
+
+* **step2d**: after adding new package, make the disk image
 ```
 make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
 ```
+* **step2e**: copy the created disk image to the `$GIT_ROOT` directory 
 ```
 cp /buildroot/output/images/vmlinux $GIT_ROOT/resources/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources/ 
 ```
