@@ -10,4 +10,4 @@
 * How to run memcached on gem5
 * How to run memcached on real-system
 
-**[FAQ](FAQ)
+**[FAQ](FAQ)**
