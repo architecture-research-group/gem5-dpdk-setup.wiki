@@ -1,7 +1,7 @@
 # Welcome to the gem5-dpdk-setup wiki!
 
 <!-- ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/c6b60bba-9fc8-42cf-90a5-1ae039580798) -->
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/687b8fdd-2f73-4302-bc32-7d405db075d6)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/79517161-6f6e-47bf-87b4-562f977cb9ed)
 
 
 ## Userspace Networking in gem5
