@@ -15,14 +15,14 @@ There are three shortcomings in current architectural simulators with respect to
 In this tutorial, we provide detailed steps on how to use a popular kernel-bypass framework Data Plane Development Kit [DPDK](https://www.dpdk.org/) in a state-of-the-art computer architecture simulator [gem5](https://www.gem5.org/).
 
 ### System Requirements
-- gem5 is supported on Intel, ARM, AMD, Apple M1 architectures
-- Test Node (DUT) running DPDK (real system ARM Neoverse N1 CPU)
-- Drive Node running pktgen (real system Intel&reg; Sapphire Rapids)
-- 100Gbps Mellanox Bluefield ConnectX-5 NIC (Test Node) or any [DPDK-enabled NIC](http://core.dpdk.org/supported/nics/)
-- 100Gbps Mellanox Bluefield ConnectX-6 DX NIC (Drive Node) or any [DPDK-enabled NIC](http://core.dpdk.org/supported/nics/)
-- If not using devcontainers
-  - Install gem5 dependencies. Find [`here`](https://www.gem5.org/documentation/general_docs/building)
-  - ```export GIT_ROOT=/path/to/gem5-dpdk-setup```
+* gem5 is supported on Intel, ARM, AMD, Apple M1 architectures
+* Test Node (DUT) running DPDK (real system ARM Neoverse N1 CPU)
+* Drive Node running pktgen (real system Intel&reg; Sapphire Rapids)
+* 100Gbps Mellanox Bluefield ConnectX-5 NIC (Test Node) or any [DPDK-enabled NIC](http://core.dpdk.org/supported/nics/)
+* 100Gbps Mellanox Bluefield ConnectX-6 DX NIC (Drive Node) or any [DPDK-enabled NIC](http://core.dpdk.org/supported/nics/)
+* If not using devcontainers
+  * Install gem5 dependencies. Find [`here`](https://www.gem5.org/documentation/general_docs/building)
+  * ```export GIT_ROOT=/path/to/gem5-dpdk-setup```
 
 ### Software Information
 - gem5 v21.1.0.2  
