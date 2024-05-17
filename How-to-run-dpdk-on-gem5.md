@@ -23,8 +23,8 @@ Disk image should have been set up already. If you need to add new benchmarks or
 cd /buildroot
 ```
 * **step2b**: add new package to the buildroot diskimage. This can be done by following the buildroot manual ([chapter 18](https://buildroot.org/downloads/manual/manual.pdf))
-  * `Add new package source to $GIT_ROOT/buildroot/package dir`
-  * `Next, modify $GIT_ROOT/buildroot/Config.in and $GIT_ROOT/buildroot/configs/gem5_defconfig appropriately`
+  * Add new package source to `$GIT_ROOT/buildroot/package dir`
+  * Next, modify `$GIT_ROOT/buildroot/Config.in` and `$GIT_ROOT/buildroot/configs/gem5_defconfig` appropriately
 
 * **step2c**: after adding new package, make the disk image
 ```
@@ -35,6 +35,7 @@ make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
 cp /buildroot/output/images/vmlinux $GIT_ROOT/resources/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources/ 
 ```
 #### Using native liinux
+***
 
 _If you cannot build gem5 disk image in the devcontainer, you consider installing [multipass](https://multipass.run/) and building the disk image there. Once you have multipass installed, start the application to spin up a virtual instance of Ubuntu._
 
