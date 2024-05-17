@@ -10,6 +10,6 @@
 * [How to run memcached on gem5](How-to-run-memcached-on-gem5)
 * [How to run memcached on ARM Neoverse N1 Server](How-to-run-memcached-on-ARM-Neoverse-N1-Server)
 
-**FAQs
+**FAQs**
 
 *[Frequently Asked Questions](FAQs)
