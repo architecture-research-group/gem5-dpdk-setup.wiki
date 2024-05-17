@@ -1,20 +1,22 @@
 ### Step 1
 
-Clone the application source code and open folder with vscode devcontainer/multipass
+Clone the application source code and open folder with vscode devcontainer
 
 ```
-git clone https://github.com/jumeike/CAL-DPDK-GEM5 -b pcap
+git clone https://github.com/architecture-research-group/gem5-dpdk-setup
 ```
-Set `GIT_ROOT` and `RTE_SDK` to the root directory of the pcap branch and `$GIT_ROOT/buildroot/packages/dpdk/dpdk-source` respectively.
+**Note:**
+
+_If you are running this natively and not using vscode devcontainer, set environment variables `GIT_ROOT` and `RTE_SDK` to the root directory of gem5-dpdk-setup and `$GIT_ROOT/buildroot/packages/dpdk/dpdk-source`, respectively._
 
 ### Step 2 
 
-Disk image should have been set up already but you can rebuild the disk image by following the steps below:
+Disk image should have been set up already.  but you can rebuild the disk image by following the steps below:
 
 If you cannot build gem5 disk image in the devcontainer, consider installing multipass and building the disk image there. Once you have multipass installed, start the application to spin up a virtual instance of Ubuntu. Note, this was tested in Apple Silicon (rainier). The current implementation uses buildroot version `2022.02.8`. Ensure to set the environment variables `GIT_ROOT` and `RTE_SDK` appropriately.
 
 ```
-git clone https://git.busybox.net/buildroot -b 2022.02.8
+git clone https://git.busybox.net/buildroot -b 2022.02.8  #skip this command if running in vscode devcontainer
 ```
 ```
 cd /buildroot
