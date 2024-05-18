@@ -88,6 +88,8 @@ _**`Taking checkpoints for rxptx with 1us (1000ns):`**_
 
 #### Understanding the gem5 run script (eg. l2fwd-ckp.sh, l2fwd-ckp-rxptx-10.sh)
 
+* Click [here](gem5-run-script) to see a high-level description of the l2fwd-ckp.sh runscript. This is applicable to others.
+
 
 ### Step 4
 
