@@ -85,8 +85,8 @@ _**`To take checkpoint for running rxptx on gem5 use:`**_
 ### Step 4
 
 * After the two checkpoints are taken, the directory `ckpts` is created with the checkpoints for restoring the simulation. Controlled by `CKPT_DIR` in the run-scripts:
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/e6a80dfc-3b05-4f93-9a92-56188ad4c611)
 
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/4dfa2ab2-54fd-44dc-8333-dc60f228eed8)
  
 Run a simulation and read relevant stats
 
