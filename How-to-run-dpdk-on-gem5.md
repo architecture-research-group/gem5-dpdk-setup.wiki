@@ -30,14 +30,14 @@ cd /buildroot
 ```
 make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
 ```
-* **step2d**: copy the created disk image to the `$GIT_ROOT` directory 
+* **step2d**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
-cp /buildroot/output/images/vmlinux $GIT_ROOT/resources/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources/ 
+cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources-dpdk/ 
 ```
 #### Using native liinux
 ***
 
-_If you cannot build gem5 disk image in the devcontainer, you consider installing [multipass](https://multipass.run/) and building the disk image there. Once you have multipass installed, start the application to spin up a virtual instance of Ubuntu._
+_If you cannot build gem5 disk image in the devcontainer, you may consider using native linux or installing [multipass](https://multipass.run/) on a Apple MacBook and building the disk image there. Once you have multipass installed, use `multipass run` to start a virtual instance of Ubuntu._
 
 * **step2a**: clone buildroot source
 
@@ -49,49 +49,45 @@ git clone https://git.busybox.net/buildroot -b 2022.02.8  #skip this command if 
 cd buildroot
 ```
 * **step2c**: add new package to the buildroot diskimage. This can be done by following the buildroot manual ([chapter 18](https://buildroot.org/downloads/manual/manual.pdf))
-  * `Add new package source to $GIT_ROOT/buildroot/package dir`
-  * `Next, modify $GIT_ROOT/buildroot/Config.in and $GIT_ROOT/buildroot/configs/gem5_defconfig appropriately`
+  * Add new package source to `$GIT_ROOT/buildroot/package dir`
+  * Next, modify `$GIT_ROOT/buildroot/Config.in` and `$GIT_ROOT/buildroot/configs/gem5_defconfig` appropriately
 
 * **step2d**: after adding new package, make the disk image
 ```
 make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
 ```
-* **step2e**: copy the created disk image to the `$GIT_ROOT` directory 
+* **step2e**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
-cp /buildroot/output/images/vmlinux $GIT_ROOT/resources/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources/ 
+cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources-dpdk/ 
 ```
 
 ### Step 3
 
-Update l2fwd-ckp.sh to model the target system and take checkpoint with the appropriate guest scripts. This will take two checkpoints, one after booting Linux, and another after starting DPDK.
+Begin gem5 simulation by taking checkpoints. Two checkpoints are taken: one after booting Linux, and another after starting the DPDK application.
 
-_**`To take checkpoint for running l2fwd on gem5 use:`**_
-```
-./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-l2fwd.sh
-```
-_**`To take checkpoint for running l2fwd-touchfwd on gem5 use:`**_
-```
-./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-l2fwd-touchfwd.sh
-```
-_**`To take checkpoint for running l2fwd-touchdrop on gem5 use:`**_
-```
-./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-l2fwd-touchdrop.sh
-```
-_**`To take checkpoint for running testpmd on gem5 use:`**_
+_**`Taking checkpoints for testpmd:`**_
 ```
 ./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd.sh
 ```
-_**`To take checkpoint for running testpmd-touchfwd on gem5 use:`**_
+_**`Taking checkpoints for touchfwd:`**_
 ```
 ./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-touchfwd.sh
 ```
-_**`To take checkpoint for running testpmd-touchdrop on gem5 use:`**_
+_**`Taking checkpoints for touchdrop:`**_
 ```
 ./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-touchdrop.sh
+```
+_**`To take checkpoint for running rxptx on gem5 use:`**_
+```
+./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-rxptx-.sh
 ```
 
 ### Step 4
 
+* After the two checkpoints are taken, the directory `ckpts` is created with the checkpoints for restoring the simulation. Controlled by `CKPT_DIR` in the run-scripts:
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/e6a80dfc-3b05-4f93-9a92-56188ad4c611)
+
+ 
 Run a simulation and read relevant stats
 
 This implementation has support for up to 1518B packet size.
