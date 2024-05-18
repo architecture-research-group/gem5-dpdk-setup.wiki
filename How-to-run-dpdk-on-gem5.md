@@ -88,7 +88,7 @@ _**`Taking checkpoints for rxptx with 1us (1000ns):`**_
 
 #### Understanding the gem5 run script (eg. l2fwd-ckp.sh, l2fwd-ckp-rxptx-10.sh, etc.)
 
-* Click [here](gem5-run-script) to see a high-level description of the l2fwd-ckp.sh runscript. This is applicable to others.
+* Click [here](gem5-run-script) to see a high-level description of the l2fwd-ckp.sh runscript. This is applicable to other run-scripts.
 
 
 ### Step 4
@@ -97,14 +97,17 @@ _**`Taking checkpoints for rxptx with 1us (1000ns):`**_
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/321bae3a-9a25-4efd-adf9-ed1163a5232d)
  
-Run a simulation and read relevant stats
+* Run a simulation and read relevant stats
 
-This implementation has support for up to 1518B packet size.
-
-_**`To run testpmd to find maximum sustainable bandwidth (eg. starting at 1Gbps) use:`**_
+_**`To run testpmd to find maximum sustainable bandwidth (eg. starting at 1Gbps = 2150768*64/1024/1024/1024) use:`**_
 ```
 ./l2fwd-ckp.sh --loadgen-find-bw --num-nics 1 --script dpdk-testpmd.sh --packet-rate 2150768 --packet-size 64
 ```
+  * Another way to find the maximum sustainable bandwidth (preferrable) is using a shell script to sweep through the bandwidth to find at what thoughput droprate goes above 1% (knee of the curve).
+```
+./run-droprate.sh
+```
+
 _**`To run testpmd at constant rate (eg. 10Gbps) use:`**_
 ```
 ./l2fwd-ckp.sh --num-nics 1 --script dpdk-testpmd.sh --packet-rate $((2150768*10)) --packet-size 64
