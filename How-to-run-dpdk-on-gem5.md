@@ -86,7 +86,7 @@ _**`Taking checkpoints for rxptx with 1us (1000ns):`**_
 ./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-rxptx-1000.sh
 ```
 
-#### Understanding the gem5 run script (eg. l2fwd-ckp.sh, l2fwd-ckp-rxptx-10.sh)
+#### Understanding the gem5 run script (eg. l2fwd-ckp.sh, l2fwd-ckp-rxptx-10.sh, etc.)
 
 * Click [here](gem5-run-script) to see a high-level description of the l2fwd-ckp.sh runscript. This is applicable to others.
 
