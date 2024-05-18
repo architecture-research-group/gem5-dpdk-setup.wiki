@@ -77,14 +77,21 @@ _**`Taking checkpoints for touchdrop:`**_
 ```
 ./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-touchdrop.sh
 ```
-_**`To take checkpoint for running rxptx on gem5 use:`**_
+_**`Taking checkpoints for rxptx with 10ns:`**_
 ```
-./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-rxptx-.sh
+./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-rxptx-10.sh
 ```
+_**`Taking checkpoints for rxptx with 1us (1000ns):`**_
+```
+./l2fwd-ckp.sh --take-checkpoint --num-nics 1 --script dpdk-testpmd-rxptx-1000.sh
+```
+
+#### Understanding the gem5 run script (eg. l2fwd-ckp.sh, l2fwd-ckp-rxptx-10.sh)
+
 
 ### Step 4
 
-* After the two checkpoints are taken, the directory `ckpts` is created with the checkpoints for restoring the simulation. Controlled by `CKPT_DIR` in the run-scripts:
+* After the two checkpoints are taken, the directory `ckpts` is created with the checkpoints for restoring the simulation. Controlled by `CKPT_DIR` in the run-scripts (e.g. `l2fwd-ckp.sh` snippet is shown below):
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/321bae3a-9a25-4efd-adf9-ed1163a5232d)
  
