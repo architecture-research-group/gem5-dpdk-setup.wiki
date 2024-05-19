@@ -3,7 +3,7 @@
 * [Home](Home)
 * [Getting Started](Getting-Started)
 * [Benchmarks](benchmarks)
-* [gem5 Hardware Load Generator Model (EtherLoadGen)](gem5-EtherLoadGen-Model)
+* [gem5 Load Generator(EtherLoadGen)](gem5-EtherLoadGen-Model)
 
 **Usage**
 
