@@ -2,13 +2,13 @@
 
 ## In synthetic mode, three key steps are required:
 ### Build Ethernet frame
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3347b011-4c2e-4a0d-b8e7-417db9ab2588)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/ba5828eb-9bbe-4c71-a115-e37d0c23ec16)
 
 ###  Time Stamp Packet
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/7ff71ca8-d5d2-4303-96dc-48c041271419)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/636e7bca-7819-41f7-b4d2-a5e2717a6c06)
 
 ###  Send out the packet to the test node
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/289af95b-b40c-4b19-a48e-6e07e972cf6d)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3a536d29-cbc4-4f27-937f-7ff3b358af19)
 
 
 ## In trace mode, three key steps are required:
