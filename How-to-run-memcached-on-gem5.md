@@ -59,7 +59,7 @@ make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make -j$(nproc)
 * **step2e**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
 cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources-dpdk/ 
-
+```
 
 ### Step 3
 
