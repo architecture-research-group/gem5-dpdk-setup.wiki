@@ -1,6 +1,6 @@
-[EtherLoadGen](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/gem5/src/dev/net/load_generator_pcap.cc) is our hardware load generator model implemented as a SimObject in gem5. It operates in synthetic mode, where it constructs packet and trace mode, where it replays packet traces.
+EtherLoadGen is our hardware load generator model implemented as a SimObject in gem5. It operates in synthetic mode, where it constructs packet and trace mode, where it replays packet traces.
 
-## In synthetic mode, three key steps are required:
+## In [synthetic mode](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/gem5/src/dev/net/load_generator.cc), three key steps are required:
 ### Build Ethernet frame
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/ba5828eb-9bbe-4c71-a115-e37d0c23ec16)
 
@@ -11,7 +11,7 @@
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3a536d29-cbc4-4f27-937f-7ff3b358af19)
 
 
-## In trace mode, three key steps are required:
+## In [trace mode](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/gem5/src/dev/net/load_generator_pcap.cc), three key steps are required:
 ### Replay packet trace from a pcap file
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/c6edd08f-0548-4942-aa72-7bdb2521326c)
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/9f8d1a58-42fb-4d60-ac4b-a84147b7f723)
