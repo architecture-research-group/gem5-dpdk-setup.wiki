@@ -28,7 +28,7 @@ cd /buildroot
 
 * **step2c**: after adding new package, make the disk image
 ```
-make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make $(nproc)
+make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make -j$(nproc)
 ```
 * **step2d**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
@@ -54,8 +54,22 @@ cd buildroot
 
 * **step2d**: after adding new package, make the disk image
 ```
-make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make $(nproc)
+make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make -j$(nproc)
 ```
 * **step2e**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
 cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources-dpdk/ 
+
+
+### Step 3
+
+Begin gem5 simulation by taking checkpoints. Two checkpoints are taken: one after booting Linux, and another after starting the DPDK application.
+
+_**`Taking checkpoints for memcachedKernel:`**_
+```
+./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh
+```
+_**`Taking checkpoints for memcahedDPDK:`**_
+```
+./memached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh
+```
