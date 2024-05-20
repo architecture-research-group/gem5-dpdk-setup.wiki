@@ -17,7 +17,7 @@
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/9f8d1a58-42fb-4d60-ac4b-a84147b7f723)
 ### Time Stamp Packet
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/f0046611-2951-4fa6-8f32-c3f1aa774383)
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/dbdc7e3c-4eab-4919-8843-78621ba2454b)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/91e9b5b3-44f7-457f-b9d5-91ca80e672b2)
 ### Send out the packet to the test node
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/51c74b87-e4d2-4fea-8eb7-4cbd8df3400b)
 
