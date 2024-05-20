@@ -31,7 +31,7 @@ Execute run.sh to generate the .txt files in the `cfgs` directory that will be r
 ```
 ./run.sh
 ```
-* The .txt files in cfgs directory contains the commands to be run in pktgen. run.sh uses cfg_gen.sh to generate the commands.
+* The .txt files in cfgs directory contains the commands to be run in pktgen. run.sh uses cfg_gen.sh to generate the commands. You can change the timing to suit your needs!
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/0095598b-876d-40a0-ac3a-91f678839396)
 
 * Running `ls cfgs`, you will see:
@@ -39,4 +39,19 @@ Execute run.sh to generate the .txt files in the `cfgs` directory that will be r
 
 
 ### Step 3
-On **`test node`**, update `run.sh` with the remote servers IP, password, 
+On **`test node`**, update `run.sh` with the remote servers IP, password, etc. Play with the script to see how it works! Then, simply run from `exp/testpmd` directory:
+```
+./run.sh
+```
+* You must update line 46 to correspond with the configs.txt fileyou want to run in the remote drive node
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/37cc15ab-6c00-4faa-b9df-8e2d6cc56a4f)
+
+This script running on the test node:
+* Logs into the remote server (or drive node)
+* Executes pktgen application
+* Executes dpdk (eg. testpmd, touchfwd, touchdrop, rxptx etc.)
+* Records the value in a separate directory (You should create the result directory before executing run.sh)
+
+### Step 4:
+For profiling using perf, uncomment the run.sh script and enter the counters you are interested in collecting
+ 
