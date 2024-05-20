@@ -43,15 +43,27 @@ On **`test node`**, update `run.sh` with the remote servers IP, password, etc. P
 ```
 ./run.sh
 ```
-* You must update line 46 to correspond with the configs.txt fileyou want to run in the remote drive node
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/37cc15ab-6c00-4faa-b9df-8e2d6cc56a4f)
 
-This script running on the test node:
+* You must update line 46 to correspond with the configs.txt fileyou want to run in the remote drive node
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/fca3b5e5-86d9-4317-9356-c922ca6bcd48)
+
+This script `(run.sh)` running on the test node:
 * Logs into the remote server (or drive node)
 * Executes pktgen application
 * Executes dpdk (eg. testpmd, touchfwd, touchdrop, rxptx etc.)
 * Records the value in a separate directory (You should create the result directory before executing run.sh)
 
 ### Step 4:
+
 For profiling using perf, uncomment the run.sh script and enter the counters you are interested in collecting
- 
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/e74f3b34-b5d6-448f-a15a-39129d0fa0d3)
+
+### Step 5:
+After pktgen and dpdk application is complete, the result is stored in the directory you specified. Next, drop rate can be calculated by running the droprate.sh script. Modify droprate.sh appropriately and execute:
+
+```
+./droprate.sh
+```
+_`Typically, variability in result due to noise in real-system is solved by running each configuration multiple times. droprate.sh helps extract the droprate from this multiple runs.`_
