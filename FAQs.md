@@ -11,4 +11,4 @@ meson setup build && cd build && ninja && ninja install
 
 **Q: How can I use the gem5 run-script?**
 
-A: You should take a look at [this]() description.
+A: You should take a look at [this](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/gem5-run-script) description.
