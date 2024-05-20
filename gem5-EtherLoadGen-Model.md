@@ -10,6 +10,7 @@ Build Ethernet frame
 
   Send out the packet to the test node
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/c4fab166-19b2-4065-b801-cad2a81760ad)
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/f5b8d064-88e8-4106-ba32-bea8b0829c28)
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/015f6b3f-9d2b-4840-a39f-fdf5bf44a458)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/4b57b04e-240a-4faf-a52f-fb6dce8a6f14)
 
+# In trace mode, three key steps are required:
+Replay packet trace from a pcap file
