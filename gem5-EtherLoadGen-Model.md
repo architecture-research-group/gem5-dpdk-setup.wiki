@@ -1,7 +1,7 @@
 [EtherLoadGen](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/gem5/src/dev/net/load_generator_pcap.cc) is our hardware load generator model in gem5 implemented as a SimObject. 
 
 In synthetic mode, three key steps are required:
-###  Build Ethernet frame
+#  Build Ethernet frame
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3347b011-4c2e-4a0d-b8e7-417db9ab2588)
 
 ###  Time Stamp Packet
