@@ -48,7 +48,7 @@ git clone https://git.busybox.net/buildroot -b 2022.02.8  #skip this command if 
 ```
 cd buildroot
 ```
-* **step2c**: add new package to the buildroot diskimage. This can be done by following the buildroot manual ([chapter 18](https://buildroot.org/downloads/manual/manual.pdf))
+* **step2c**: add new package to the buildroot disk image. This can be done by following the buildroot manual ([chapter 18](https://buildroot.org/downloads/manual/manual.pdf))
   * Add new package source to `$GIT_ROOT/buildroot/package dir`
   * Next, modify `$GIT_ROOT/buildroot/Config.in` and `$GIT_ROOT/buildroot/configs/gem5_defconfig` appropriately
 
@@ -63,7 +63,7 @@ cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/o
 
 ### Step 3
 
-Begin gem5 simulation by taking checkpoints. Two checkpoints are taken: one after booting Linux, and another after starting the DPDK application.
+Begin gem5 simulation by taking checkpoints. Two checkpoints are taken when you execute both [memcached-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [memcached-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh): one after booting Linux, and another after starting the memcached application.
 
 _**`Taking checkpoints for memcachedKernel:`**_
 ```
