@@ -5,14 +5,15 @@ Clone the gem5-dpdk-setup dir on both test node and drive node
 ```
 git clone https://github.com/architecture-research-group/gem5-dpdk-setup
 ```
-* On the test node:
-```
-cd dpdk-pktgen-build/exp/testpmd
-```
-* On the drive node:
-```
-cd dpdk-pktgen-build/exp/pktgen
-```
+* _**`On the test node:`**_
+   ```
+   cd dpdk-pktgen-build/exp/testpmd
+   ```
+* _**`On the drive node:`**_
+
+   ```
+   cd dpdk-pktgen-build/exp/pktgen
+   ```
 ### Step 2
 Generate the configs to be run from pktgen. 
 
