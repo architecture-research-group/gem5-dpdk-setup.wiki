@@ -1,6 +1,6 @@
 ### Step 1
 
-Clone the gem5-dpdk-setup dir on both test node and drive node
+Clone the gem5-dpdk-setup directory on both test node and drive node
 
 ```
 git clone https://github.com/architecture-research-group/gem5-dpdk-setup
