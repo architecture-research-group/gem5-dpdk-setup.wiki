@@ -65,7 +65,8 @@ cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/o
 ### Step 3
 Collect packet traces (`.pcap` file) and set up guest scripts. This involves the following steps:
   * Follow instructions for collecting traces with real system
-  * Update memcached_kernel.sh guest scripts, so the IP address of the test node matches the destination IP address of the real system client, and the IP Address of EtherLoadGen matches the source IP address of the real system server used when collecting the trace.
+# What instructions?
+  * Update [memcached_kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_kernel.sh), so the IP address of the simulated test node matches the source IP address of the real system server (`line 3`), and the IP Address of EtherLoadGen matches the destination IP address of the real system client (`line 6`) used when collecting the trace.
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a564c669-2386-4538-9043-fda9295219de)
   
@@ -77,7 +78,7 @@ Collect packet traces (`.pcap` file) and set up guest scripts. This involves the
 **_`This image shows the guest script to be executed on the simulated test node in gem5 when running memcachedDPDK`_**
 
 
-### Step 3
+### Step 4
 
 Begin gem5 simulation by taking checkpoints. Two checkpoints are taken when you execute both [memcached-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [memcached-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh): one after booting Linux, and another after starting the memcached application.
 
@@ -94,7 +95,7 @@ _**`Taking checkpoints for memcahedDPDK:`**_
 ./memached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --l2-size 1MB --freq 3GHz
 ```
 
-### Step 4
+### Step 5
 After two checkpoints, we take one more checkpoint. Warm up the memcached server using the key-value traces collected from real-system. Comment previous line for _**`CONFIGARGS`**_
 
 _**`Warm up memcachedKernel server:`**_
@@ -113,7 +114,7 @@ _**`Warm up memcachedDPDK server:`**_
 ./memcached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --l2-size 1MB --freq 3GHz
 ```
 
-### Step 4
+### Step 6
 
 Now, three checkpoints are taken. Next, we launch memcachedKernel and memcachedDPDK in run phase by restoring from the 3rd checkpoint.
 
