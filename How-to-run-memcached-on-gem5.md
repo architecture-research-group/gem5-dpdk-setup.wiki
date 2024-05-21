@@ -66,11 +66,14 @@ cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/o
 Collect packet traces (`.pcap` file) and set up guest scripts. This involves the following steps:
   * Follow instructions for collecting traces with real system
   * Update memcached_kernel.sh guest scripts, so the IP address of the test node matches the destination IP address of the real system client, and the IP Address of EtherLoadGen matches the source IP address of the real system server used when collecting the trace.
+
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a564c669-2386-4538-9043-fda9295219de)
   
   **_`This image shows the guest script to be executed on the simulated test node in gem5 when running memcachedKernel`_**
   * memcachedDPDK uses MAC address for forwarding decision, so it doesn't require updates to memcached_dpdk.sh
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/8b7c5c39-b7b7-4969-b613-648ba204e27a)
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/c8a58f06-86bb-4b33-8ad7-bb204e608599)
+
 **_`This image shows the guest script to be executed on the simulated test node in gem5 when running memcachedDPDK`_**
 
 
