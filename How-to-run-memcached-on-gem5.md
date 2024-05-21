@@ -70,7 +70,7 @@ Collect packet traces (`.pcap` file) and set up guest scripts. This involves the
      ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a564c669-2386-4538-9043-fda9295219de)
   
   **_`This snippet shows the guest script to be executed on the simulated test node in gem5 when running memcachedKernel`_**
-  * memcachedDPDK uses MAC address for forwarding decision, so it doesn't require updates to memcached_dpdk.sh
+  * memcachedDPDK uses MAC address for forwarding decision, so it doesn't require updates to [memcached_dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_dpdk.sh)
 
      ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/c8a58f06-86bb-4b33-8ad7-bb204e608599)
 
