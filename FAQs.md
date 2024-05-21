@@ -9,7 +9,20 @@ export RTE_SDK=$(pwd)
 meson setup build && cd build && ninja && ninja install
 ```
 ---
+**Question: How can I add a new library or package to buildroot?**
 
+Answer: To add a package such as memcached, pktgen, dpdk, etc to buildroot disk image, refer to [chapter 18](https://buildroot.org/downloads/manual/manual.pdf) of the buildroot manual. Some libraries (and packages eg memcached) are already available in buildroot. You can follow these steps to add a library (`such as libbsd`) to your diskimage:
+
+##### Step 1:
+Check if the library is already available in buildroot's package folder?
+```
+cd /buildroot
+```
+```
+ls package/ | grep libbsd
+```
+
+---
 **Question: How can I understand how to use the gem5 run-script for launching simulations?**
 
 _**Answer:** Please take a look at [this](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/gem5-run-script) high-level description._
