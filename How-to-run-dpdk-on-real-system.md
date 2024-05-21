@@ -35,7 +35,7 @@ Execute run.sh to generate the .txt files in the `cfgs` directory that will be r
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/0095598b-876d-40a0-ac3a-91f678839396)
 
 * Running `ls cfgs`, you will see:
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/c521b223-cf62-4405-9c8a-36d772b7b0a3)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/47ba8e84-f068-4b54-b274-151c976e6849)
 
 
 ### Step 3
