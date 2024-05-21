@@ -11,6 +11,7 @@
 * [How to run dpdk on real system](How-to-run-dpdk-on-real-system)
 * [How to run memcached on gem5](How-to-run-memcached-on-gem5)
 * [How to run memcached on real-system](How-to-run-memcached-on-ARM-Neoverse-N1-Server)
+* [Dual Mode gem5 Simulations](Dual-Mode-gem5-Simulations)
 
 **FAQs**
 
