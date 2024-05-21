@@ -107,12 +107,12 @@ _**`Load memcachedKernel server with request:`**_
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/d5c8c767-7a33-4802-b152-4a3a37735665)
 
 ```
-./memcached-kernel.sh --num-nics 1 --script memcached_kernel.sh --packet-rate 200000 --l2-size 1MB --freq 3GHz
+./memcached-kernel.sh --num-nics 1 --script memcached_kernel.sh --packet-rate 10000 --l2-size 1MB --freq 3GHz
 ```
 
 _**`Load memcachedDPDK server with request:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/198b1ad9-53df-47d4-b4e4-170cf853c6c0)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/6a2024ac-22fd-4072-ac0d-0be733a1c04c)
 
 ```
 ./memcached-dpdk.sh --num-nics 1 --script memcached_dpdk.sh --packet-rate 200000 --l2-size 1MB --freq 3GHz
