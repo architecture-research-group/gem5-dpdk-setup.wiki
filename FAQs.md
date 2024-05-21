@@ -103,4 +103,4 @@ ls output/target/usr/bin
 ```
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/6b1b9cdd-ff18-4a26-822c-6a2b535899f0)
 
-_`memcached_client_dpdk and memcached_client_kernel are the client applications for memcached and can be used in [dual-mode gem5](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/Dual-Mode-gem5-Simulation)`_
+_`memcached_client_dpdk and memcached_client_kernel are the client applications for memcached and can be used in` [dual-mode gem5](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/Dual-Mode-gem5-Simulation)_
