@@ -69,7 +69,7 @@ _If you cannot build gem5 disk image in the devcontainer, you may consider using
 
 ### Step 3
 Collect packet traces (`.pcap` file) and set up guest scripts. This involves the following steps:
-  * Follow instructions for collecting traces with real system [here](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/Collecting-real-system-traces)
+  * Follow instructions for collecting traces with real system [here](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcached-on-real-system#step-6)
   * Update [memcached_kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_kernel.sh), so the IP address of the simulated test node matches the source IP address of the real system server (`line 3`), and the IP Address of EtherLoadGen matches the destination IP address of the real system client (`line 6`) used when collecting the trace.
 
      ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a564c669-2386-4538-9043-fda9295219de)
