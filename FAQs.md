@@ -1,3 +1,5 @@
+## Frequently Asked Questions
+
 **Question: I get rte_config.h error when I try to build a disk image?**
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/33219888-5ed0-4802-a5be-a9ca29190814)
@@ -11,18 +13,51 @@ meson setup build && cd build && ninja && ninja install
 ---
 **Question: How can I add a new library or package to buildroot?**
 
-Answer: To add a package such as memcached, pktgen, dpdk, etc to buildroot disk image, refer to [chapter 18](https://buildroot.org/downloads/manual/manual.pdf) of the buildroot manual. Some libraries (and packages eg memcached) are already available in buildroot. You can follow these steps to add a library (`such as libbsd`) to your diskimage:
+**Answer:** To add a package such as memcached, pktgen, dpdk, etc to buildroot disk image, refer to [chapter 18](https://buildroot.org/downloads/manual/manual.pdf) of the buildroot manual. Some libraries (and packages eg memcached) are already available in buildroot. You can follow these steps to add a library (`such as libbsd`) to your diskimage:
 
-##### Step 1:
+#### Step 1:
 Check if the library is already available in buildroot's package folder?
 ```
 cd /buildroot
 ```
 ```
-ls package/ | grep libbsd
+ls package | grep libbsd
+```
+#### Step 2:
+Check the `Config.in` file to extract the package name. 
+```
+cd libbsd && vim Config.in
 ```
 
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/6758e53c-1735-4b75-87d9-9c26a078b63b)
+
+#### Step 3:
+Update the gem5_defconfig file by adding this package as one to be built.
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3ab35751-72ce-46a9-8de3-d1953331f136)
+
+#### Step 4:
+Rebuild disk image
+```
+cd /buildroot && make libbsd-reconfigure && make
+```
+
+`_Note: You don't have to build the disk image from scratch (takes a really long time). You can use <package-name>-reconfigure or <package-name>-rebuild instead. Refer to chapter 18 of buildroot user manual._`
+
 ---
+
+
+**Question: How can I add a new package without rebuilding the whole disk image from scratch?**
+
+After you have added the package in `$GIT_ROOT/buildroot/package` directory and updated gem5_defconfig, you can simply use:
+```
+cd /buildroot && make dpdk_memcached-reconfigure && make # (or make dpdk_memcached-rebuild) for memcachedDPDK
+```
+```
+cd /buildroot && make dpdk-reconfigure && make # (or make dpdk-rebuild) for dpdk
+```
+---
+
 **Question: How can I understand how to use the gem5 run-script for launching simulations?**
 
 _**Answer:** Please take a look at [this](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/gem5-run-script) high-level description._
@@ -67,3 +102,5 @@ _**Answer:** Execute this command from `/buildroot` directory to check the outpu
 ls output/target/usr/bin
 ```
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/6b1b9cdd-ff18-4a26-822c-6a2b535899f0)
+
+_`memcached_client_dpdk and memcached_client_kernel are the client applications for memcached and can be used in [dual-mode gem5](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/Dual-Mode-gem5-Simulation)`_
