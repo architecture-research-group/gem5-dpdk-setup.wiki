@@ -10,7 +10,8 @@
 * [How to run dpdk on gem5](How-to-run-dpdk-on-gem5)
 * [How to run dpdk on real system](How-to-run-dpdk-on-real-system)
 * [How to run memcached on gem5](How-to-run-memcached-on-gem5)
-* [How to run memcached on real system](How-to-run-memcached-on-real-system)
+* [How to run memcachedKernel on real system](How-to-run-memcached-on-real-system)
+* [How to run memcachedDPDK on real system](How-to-run-memcachedDPDK-on-real-system)
 * [Dual Mode gem5 Simulation](Dual-Mode-gem5-Simulation)
 
 **FAQs**
