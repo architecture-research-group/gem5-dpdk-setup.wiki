@@ -20,19 +20,18 @@ _**Answer:** Please take a look at [this](https://github.com/architecture-resear
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3abac015-6c61-4a51-92a7-49c58d4490d9)
 
-**Answer:** m5 is the gem5 m5ops binary required to execute gem5 commands like `m5_checkpoint` or `m4_dump_stats` in an application (Refer to [memcached_client.cc](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/applications/memcached_kernel/memcached_client.cc) to see the application). To resolve this, check that the path to gem5-include and gem5-lib are correct. In our case, it is used in CMakeLists.txt on line 102. 
+**Answer:** m5 is the gem5 m5ops binary required to execute gem5 commands like `m5_checkpoint` or `m5_dump_stats` in an application (Refer to [memcached_client.cc](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/applications/memcached_kernel/memcached_client.cc) to see how it is used). To resolve this, check that the path to gem5-include and gem5-lib are correct. In our case, it is used in CMakeLists.txt on line 102. 
  
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/947d6a9a-a352-4d42-ad22-7fe440329b73)
 
 ---
 
-**Question: What should I do when I get "undefined reference to xxx" while building memcachedDPDK? **
+**Question: What should I do when I get "undefined reference to xxx" while building memcachedDPDK?**
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/634aa8ae-bcda-44bb-8468-88cfea2e5818)
 
 _**Answer:** On real-system, you can search for the required library and add it to the CMakeList.txt file similar to lbsd, lnuma, or lelf._
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a29d2701-c79b-4272-a7c6-59a988c47c12)
-
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/5892e643-2d22-4266-b48c-0d9b88c1592a)
 
 ---
