@@ -28,7 +28,7 @@ cd /buildroot
 
 * **step2c**: after adding new package, make the disk image
 ```
-make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
+make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make -j$(nproc)
 ```
 * **step2d**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
@@ -54,7 +54,7 @@ cd buildroot
 
 * **step2d**: after adding new package, make the disk image
 ```
-make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make
+make BR2_EXTERNAL=$GIT_ROOT/buildroot gem5_defconfig && make -j$(nproc)
 ```
 * **step2e**: copy the created disk image to the `$GIT_ROOT/resources-dpdk` directory 
 ```
