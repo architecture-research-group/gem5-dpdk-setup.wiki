@@ -1,3 +1,4 @@
+## In gem5, memcachedKernel and memcachedDPDK can only be run using EtherLoadGen in [trace mode](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/gem5-EtherLoadGen-Model#in-trace-mode-three-key-steps-are-required).
 ### Step 1
 
 Clone the application source code and open folder with vscode devcontainer
@@ -66,10 +67,14 @@ cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/o
 Begin gem5 simulation by taking checkpoints. Two checkpoints are taken when you execute both [memcached-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [memcached-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh): one after booting Linux, and another after starting the memcached application.
 
 _**`Taking checkpoints for memcachedKernel:`**_
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/09ea7d27-2bdc-405b-a06f-4793a55189ca)
+
 ```
 ./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh
 ```
 _**`Taking checkpoints for memcahedDPDK:`**_
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/55af3ffb-9403-47df-b61d-ff93302593b2)
+
 ```
 ./memached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh
 ```
