@@ -72,4 +72,4 @@ After pktgen and dpdk application is complete, the result is stored in the direc
 ```
 ./droprate.sh
 ```
-_`Typically, variability in result due to noise in real-system is solved by running each configuration multiple times. droprate.sh helps extract the droprate from this multiple runs.`_
+_`Typically, variability in result due to noise in real-system can be alleviated by running each configuration multiple times. droprate.sh helps extract the droprate from multiple runs.`_
