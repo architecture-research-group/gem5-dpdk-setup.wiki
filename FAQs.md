@@ -20,9 +20,9 @@ _**Answer:** Please take a look at [this](https://github.com/architecture-resear
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/3abac015-6c61-4a51-92a7-49c58d4490d9)
 
-**Answer:** m5 is the gem5 m5ops binary required to execute gem5 commands like `m5_checkpoint` or `m5_dump_stats` in an application (Refer to [memcached_client.cc](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/applications/memcached_kernel/memcached_client.cc) to see how it is used). To resolve this, check that the path to gem5-include and gem5-lib are correct. In our case, it is used in CMakeLists.txt on line 102. 
+**Answer:** m5 is the gem5 m5ops binary required to execute gem5 commands like `m5_checkpoint` or `m5_dump_stats` in an application (Refer to [memcached_client.cc](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/applications/memcached_kernel/memcached_client.cc) to see how it is used). To resolve this, check that the path to gem5-lib are correct. In our case, it is used in CMakeLists.txt on line 102. 
  
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/947d6a9a-a352-4d42-ad22-7fe440329b73)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a1ee0b04-fd5c-412b-865e-d18ac7cf7238)
 
 ---
 
