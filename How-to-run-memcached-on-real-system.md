@@ -1,5 +1,3 @@
-## memcachedKernel on real system
-
 ### Step 1
 
 Clone the gem5-dpdk-setup directory on drive node
@@ -68,5 +66,3 @@ _`Open another session on the host machine running the server and run (as an exa
 ```
 sudo tcpdump -i <interface-id eg. ens4f0> -s 65535 port 11211 -w <output-filename>.pcap
 ```
-
-## memcachedDPDK on real system
