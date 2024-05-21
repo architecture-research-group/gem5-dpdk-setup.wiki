@@ -70,11 +70,30 @@ _**`Taking checkpoints for memcachedKernel:`**_
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/09ea7d27-2bdc-405b-a06f-4793a55189ca)
 
 ```
-./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh
+./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh --l2-size 1MB --freq 3GHz
 ```
 _**`Taking checkpoints for memcahedDPDK:`**_
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/55af3ffb-9403-47df-b61d-ff93302593b2)
 
 ```
-./memached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh
+./memached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --l2-size 1MB --freq 3GHz
+```
+
+### Step 4
+After checkpoints, warm up the memcached server using the key-value traces collected from real-system. Comment previous line for _**`CONFIGARGS`**_
+
+_**`Warm up memcachedKernel server:`**_
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/ebe66c2c-79a6-4cd3-953b-2815334ef03c)
+
+```
+./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh --l2-size 1MB --freq 3GHz
+```
+
+_**`Warm up memcachedDPDK server:`**_
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/4090d181-5314-4596-9b86-6d30675f2c98)
+
+```
+./memcached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_kernel --l2-size 1MB --freq 3GHz
 ```
