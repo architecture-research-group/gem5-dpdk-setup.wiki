@@ -12,7 +12,7 @@ meson setup build && cd build && ninja && ninja install
 
 **Question: How can I understand how to use the gem5 run-script for launching simulations?**
 
-_**Answer:** Please take a look at [this](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/gem5-run-script) description._
+_**Answer:** Please take a look at [this](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/gem5-run-script) high-level description._
 
 ---
 
