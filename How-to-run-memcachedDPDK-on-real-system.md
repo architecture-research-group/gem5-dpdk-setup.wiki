@@ -3,50 +3,57 @@
 Clone the application source code
 
 ```
-git clone https://github.com/jumeike/CAL-DPDK-GEM5 -b pcap
+git clone https://github.com/architecture-research-group/gem5-dpdk-setup
 ```
 
 ### Step 2 
 
-Open the directory in a vscode devcontainer and install the dependencies
-_`(ensure that the ubuntu version matches with that of the real system where you want to run the application else you'd get GLIBC compatibility errors)`_
+Install the dependencies
 
 ```
-apt-get -y update && apt-get -y upgrade && apt-get install -y cmake meson ninja-build libibverbs-dev libevent-dev rdma-core libgflags-dev libpcap-dev
+apt-get install -y cmake meson ninja-build libibverbs-dev libevent-dev rdma-core libgflags-dev libpcap-dev
 ```
 
 ### Step 3
 
-Set up the environment for building the DPDK-based KVS client and server binaries
+Set up the environment for building the memcachedDPDK client and server binaries
 
-#### Download & extract DPDK source code
-```
-wget https://fast.dpdk.org/rel/dpdk-20.11.3.tar.gz
-```
-```
-tar -xzf dpdk-20.11.3.tar.gz
-```
-#### Build DPDK
-```
-cd dpdk-stable-20.11.3
-```
-```
-meson setup build
-```
-```
-cd build && ninja && ninja install
-```
-```
-cd .. && export RTE_SDK=$(pwd)
-```
+#### Step 3a
+
+Download & install DPDK source code
+
+- Change the value of `DPDK_VER` in `dpdk_pktgen.sh` script to `20.11.3` (_Because memcachedDPDK uses DPDK v20.11.3 APIs_)
+
+- source the DPDK installation script (_contains a patch that adds the changes we made to DPDK_)
+  ```
+  source dpdk_pktgen.sh
+  ```
+- build DPDK (on real system)
+  ```
+  install_dpdk
+  ```
+#### Step 3b
+- Build DPDK
+   ```
+   cd dpdk
+   ```
+   ```
+   meson setup build && cd build && ninja && ninja install
+   ```
+   ```
+   cd .. && export RTE_SDK=$(pwd)
+   ```
 
 ### Step 4
 
-Build the memcached client and server
+Build the memcachedDPDK client and server
 
 set _`USE_DPDK_NETWORKING`_ options to _`ON`_ in _`CMakeLists.txt`_
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/83e8bbfa-95b9-4237-be25-d406ff4ea123)
+
 ```
-cd $GIT_ROOT/applications/memcached_kernel
+cd $GIT_ROOT/applications/memcached_kernel #Assuming GIT_ROOT is the path to gem5-dpdk-setup directory
 ```
 ```
 mkdir build && cd build
