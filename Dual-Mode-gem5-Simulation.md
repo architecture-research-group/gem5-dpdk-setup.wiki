@@ -86,13 +86,15 @@ Begin gem5 simulation by taking checkpoints. _**`Four(4)`**_ and _**`Five(5)`**_
 
 _**`Taking checkpoints for memcachedKernel:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/d476bdc0-cca8-4a55-bcae-c45d97008fec)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/08fd58a2-b8c7-4d11-b51e-19a1edd8afde)
 
 ```
 ./run-dual-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel_dual.sh --drivenode-script memcached_client_kernel.sh --freq 3GHz
 ```
 
 _**`Taking checkpoints for memcahedDPDK:`**_
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/abbf2660-232f-4166-87fc-0d2a39ed6267)
 
 ```
 ./run-dual-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --drivenode-script memcached_client_dpdk.sh --freq 3GHz
