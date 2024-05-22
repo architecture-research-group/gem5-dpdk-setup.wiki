@@ -1,6 +1,6 @@
 ## Frequently Asked Questions
 
-**Question: How can I collect real system traces?**
+**Question: How can I collect real system traces, so they can be replayed in the gem5 simulator?**
 
 _**Answer:**_ See here for [memcachedKernel](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedKernel-on-real-system#step-6) traces and here for [memcachedDPDK](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedDPDK-on-real-system#step-6) traces
 
