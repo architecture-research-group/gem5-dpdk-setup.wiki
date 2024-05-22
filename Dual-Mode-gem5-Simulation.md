@@ -71,30 +71,31 @@ _If you cannot build gem5 disk image in the devcontainer, you may consider using
 
 ### Step 5
 
-Begin gem5 simulation by taking checkpoints. _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [memcached-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [memcached-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), respectively.
+Begin gem5 simulation by taking checkpoints. _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [run-dual-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [run-dual-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), respectively.
 
-    #### memcachedKernel:
-    * _**`Two`**_ after booting Linux on both the drive node and test node. 
-    * _**`one`**_ on the drive node after generating the dataset (keys and values) in the memcached_client_kernel application. 
-    * _**`one`**_ in the drive node after the generated dataset is used to warm up the memcached server running in the test node.
+#### memcachedKernel (4 checkpoints required):
+  * _**`Two`**_ after booting Linux on both the drive node and test node. 
+  * _**`one`**_ on the drive node after generating the dataset (keys and values) in the memcached_client_kernel application. 
+  * _**`one`**_ in the drive node after the generated dataset is used to warm up the memcached server running in the test node.
 
-    #### memcachedDPDK:
-    * _**`Two`**_ after booting Linux on both the drive node and test node. 
-    * _**`one`**_ after starting the memcachedDPDK server application on the testnode. 
-    * _**`one`**_ on the drive node after generating the dataset (keys and values) in the memcached_client_kernel application. 
-    * _**`one`**_ in the drive node after the generated dataset is used to warm up the memcached server running in the test node.
+#### memcachedDPDK (5 checkpoints required):
+  * _**`Two`**_ after booting Linux on both the drive node and test node. 
+  * _**`one`**_ after starting the memcachedDPDK server application on the testnode. 
+  * _**`one`**_ on the drive node after generating the dataset (keys and values) in the memcached_client_kernel application. 
+  * _**`one`**_ in the drive node after the generated dataset is used to warm up the memcached server running in the test node.
 
 _**`Taking checkpoints for memcachedKernel:`**_
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/09ea7d27-2bdc-405b-a06f-4793a55189ca)
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/d476bdc0-cca8-4a55-bcae-c45d97008fec)
 
 ```
-./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh --l2-size 1MB --freq 3GHz
+./run-dual-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel_dual.sh --drivenode-script memcached_client_kernel.sh --freq 3GHz
 ```
+
 _**`Taking checkpoints for memcahedDPDK:`**_
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/55af3ffb-9403-47df-b61d-ff93302593b2)
 
 ```
-./memached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --l2-size 1MB --freq 3GHz
+./run-dual-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --drivenode-script memcached_client_dpdk.sh --freq 3GHz
 ```
 
 ### Step 5
