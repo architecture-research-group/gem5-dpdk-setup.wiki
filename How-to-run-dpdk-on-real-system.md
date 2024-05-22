@@ -18,7 +18,7 @@ git clone https://github.com/architecture-research-group/gem5-dpdk-setup
 Generate the configs to be run from pktgen. 
 
 #### Step 2a
-Create a .txt file in the format `_packet-size<tab/space>bandwidth<tab/space>time-to-run_` (Take a look at [configs-test.txt](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/dpdk-pktgen-build/exp/testpmd/configs-test.txt) for example). This file must be available at both test node (in `exp/testpmd` directory) and drive node (`exp/pktgen` directory).
+Create a .txt file in the format _`packet-size<tab/space>bandwidth<tab/space>time-to-run`_ (Take a look at [configs-test.txt](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/dpdk-pktgen-build/exp/testpmd/configs-test.txt) for example). This file must be available at both test node (in `exp/testpmd` directory) and drive node (`exp/pktgen` directory).
 
 
 #### Step 2b
