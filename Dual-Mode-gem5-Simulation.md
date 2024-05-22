@@ -1,3 +1,6 @@
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/0ee6780a-2749-499d-aa64-c30c4eea9377)
+
 ### Step 1
 
 Clone the application source code and open folder with vscode devcontainer
