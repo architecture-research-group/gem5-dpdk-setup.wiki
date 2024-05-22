@@ -5,8 +5,8 @@
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/024e8368-5cda-4aa5-bd3f-ab2fd0a12d3c)
 
 _**Answer:**_ Most errors with pktgen build has to do with incompatibility between `DPDK` version and `PKTGEN` version. To resolve this issue, modify the `DPDK_VER` and `PKT_VER` variables in [dpdk_pktgen.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/dpdk-pktgen-build/dpdk_pkgen.sh). The following versions are known to be compatible:
-   * DPDK_VER=21.11 and PKT_VER=21.11.0
-   * DPDK_VER=23.03 and PKT_VER=23.03.0
+   * _**`DPDK_VER=21.11`**_ and _**`PKT_VER=21.11.0`**_
+   * _**`DPDK_VER=23.03`**_ and _**`PKT_VER=23.03.0`**_
 
 **Question: How can I collect real system traces, so they can be replayed in the gem5 simulator?**
 
