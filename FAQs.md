@@ -1,5 +1,11 @@
 ## Frequently Asked Questions
 
+**Question: Why does pktgen fails to build on real system?**
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/b008c166-a268-492d-adec-69da27f6c2f2)
+
+_**Answer:**_ Most errors with pktgen build has to do with incompatibility between `DPDK` version and `PKTGEN` version. To resolve this issue, modify the `DPDK_VER` and `PKTGEN_VER` variables in [dpdk_pktgen.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/dpdk-pktgen-build/dpdk_pkgen.sh)
+
 **Question: How can I collect real system traces, so they can be replayed in the gem5 simulator?**
 
 _**Answer:**_ See here for [memcachedKernel](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedKernel-on-real-system#step-6) traces and here for [memcachedDPDK](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedDPDK-on-real-system#step-6) traces
