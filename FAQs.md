@@ -2,7 +2,7 @@
 
 **Question: Why does pktgen fails to build on real system?**
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/b4b6f8f8-c351-4eb3-832b-8a70e9366ca3)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/0f5b0215-c007-47c5-9ded-584c88ac5763)
 
 _**Answer:**_ Most errors with pktgen build has to do with incompatibility between `DPDK` version and `PKTGEN` version. To resolve this issue, modify the `DPDK_VER` and `PKTGEN_VER` variables in [dpdk_pktgen.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/dpdk-pktgen-build/dpdk_pkgen.sh)
 
