@@ -6,6 +6,7 @@
 
 _**Answer:**_ Most errors with pktgen build has to do with incompatibility between `DPDK` version and `PKTGEN` version. To resolve this issue, modify the `DPDK_VER` and `PKT_VER` variables in [dpdk_pktgen.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/dpdk-pktgen-build/dpdk_pkgen.sh). The following versions are known to be compatible:
    * _**`DPDK_VER=21.11`**_ and _**`PKT_VER=21.11.0`**_
+   * _**`DPDK_VER=22.07`**_ and _**`PKT_VER=22.07.0`**_
    * _**`DPDK_VER=23.03`**_ and _**`PKT_VER=23.03.0`**_
 
 **Question: How can I collect real system traces, so they can be replayed in the gem5 simulator?**
@@ -13,6 +14,10 @@ _**Answer:**_ Most errors with pktgen build has to do with incompatibility betwe
 _**Answer:**_ See here for [memcachedKernel](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedKernel-on-real-system#step-6) traces and here for [memcachedDPDK](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedDPDK-on-real-system#step-6) traces
 
 ***
+
+**Question: How about EtherLoadgen debug flags?**
+
+_**Answer:**_ You don't have to use the debug flags in your simulation unless it's necessary (for example, when running with `--loadgen-find-bw` i.e. [increment mode](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/l2fwd-ckp.sh#L85))
 
 **Question: I get rte_config.h error when I try to build a disk image?**
 
