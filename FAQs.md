@@ -72,7 +72,7 @@ cd /buildroot && make libbsd-reconfigure && make
 
 **Question: How can I add a new package without rebuilding the whole disk image from scratch?**
 
-After you have added the package in `$GIT_ROOT/buildroot/package` directory and updated gem5_defconfig, you can simply use:
+_**`Answer:`**_ After you have added the package in `$GIT_ROOT/buildroot/package` directory and updated gem5_defconfig, you can simply use:
 ```
 cd /buildroot && make dpdk_memcached-reconfigure && make # (or make dpdk_memcached-rebuild) for memcachedDPDK
 ```
