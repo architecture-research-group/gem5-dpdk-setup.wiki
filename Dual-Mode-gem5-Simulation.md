@@ -69,7 +69,7 @@ _If you cannot build gem5 disk image in the devcontainer, you may consider using
    cp /buildroot/output/images/vmlinux $GIT_ROOT/resources-dpdk/ && cp /buildroot/output/images/rootfs.ext2 $GIT_ROOT/resources-dpdk/ 
    ```
 
-### Step 5
+### Step 3
 
 Begin gem5 simulation by taking checkpoints. _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [run-dual-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [run-dual-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), respectively.
 
@@ -80,7 +80,7 @@ Begin gem5 simulation by taking checkpoints. _**`Four(4)`**_ and _**`Five(5)`**_
 
 _**`Taking checkpoints for memcachedKernel:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/08fd58a2-b8c7-4d11-b51e-19a1edd8afde)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/dbb86df0-bf67-4c59-b3a3-e7f0a03623f4)
 
 ```
 ./run-dual-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel_dual.sh --drivenode-script memcached_client_kernel.sh --freq 3GHz
@@ -94,7 +94,7 @@ _**`Taking checkpoints for memcachedKernel:`**_
 
 _**`Taking checkpoints for memcahedDPDK:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/abbf2660-232f-4166-87fc-0d2a39ed6267)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/9802fc2a-b47d-4015-95d3-ca66f5cbc7b3)
 
 ```
 ./run-dual-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --drivenode-script memcached_client_dpdk.sh --freq 3GHz
