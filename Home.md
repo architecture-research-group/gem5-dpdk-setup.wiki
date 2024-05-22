@@ -40,6 +40,7 @@ If you are new to gem5 or DPDK, you can visit the gem5 bootcamp [website](https:
 ```
 git clone https://github.com/architecture-research-group/gem5-dpdk-setup
 ```
+- download the arm bootloader `boot.arm64`, kernel image `vmlinux`, and disk image `rootfs.ext2` [here](https://kansas-my.sharepoint.com/personal/m258a886_home_ku_edu/_layouts/15/onedrive.aspx?FolderCTID=0x0120008DD494B3CBC36249B6C364FC7C206E2B&id=%2Fpersonal%2Fm258a886%5Fhome%5Fku%5Fedu%2FDocuments%2FAlian%20Research%20Group%2Fprojects%2F04%2Duserspace%2Dnetworking%2Din%2Dgem5%2Fresources%2Ddpdk).
 - build `gem5.opt` and `gem5.fast`
 ```
 cd gem5
