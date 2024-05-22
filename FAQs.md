@@ -1,10 +1,13 @@
 ## Frequently Asked Questions
 
+**Question: How can I collect real system traces?**
+_**Answer:**_ See here for [memcachedKernel](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedKernel-on-real-system#step-6) traces and here for [memcachedDPDK](https://github.com/architecture-research-group/gem5-dpdk-setup/wiki/How-to-run-memcachedDPDK-on-real-system#step-6) traces
+
 **Question: I get rte_config.h error when I try to build a disk image?**
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/33219888-5ed0-4802-a5be-a9ca29190814)
 
-_**Answer**: In devcontainer, you should ensure $RTE_SDK is pointing to the dpdk-source directory. Secondly, you should use the following command:_
+_**Answer:** In devcontainer, you should ensure $RTE_SDK is pointing to the dpdk-source directory. Secondly, you should use the following command:_
 ```
 cd $GIT_ROOT/buildroot/package/dpdk/dpdk-source
 export RTE_SDK=$(pwd)
