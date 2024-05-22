@@ -100,32 +100,13 @@ _**`Taking checkpoints for memcahedDPDK:`**_
 ./run-dual-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --drivenode-script memcached_client_dpdk.sh --freq 3GHz
 ```
 
-### Step 5
-After two checkpoints, we take one more checkpoint. Warm up the memcached server using the key-value traces collected from real-system. Comment previous line for _**`CONFIGARGS`**_
-
-_**`Warm up memcachedKernel server:`**_
-
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/ebe66c2c-79a6-4cd3-953b-2815334ef03c)
-
-```
-./memcached-kernel.sh --take-checkpoint --num-nics 1 --script memcached_kernel.sh --l2-size 1MB --freq 3GHz
-```
-
-_**`Warm up memcachedDPDK server:`**_
-
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/4090d181-5314-4596-9b86-6d30675f2c98)
-
-```
-./memcached-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --l2-size 1MB --freq 3GHz
-```
-
 ### Step 6
 
-Now, three checkpoints are taken. Next, we launch memcachedKernel and memcachedDPDK in run phase by restoring from the 3rd checkpoint.
+Now, all checkpoints are taken. Next, we launch memcachedKernel and memcachedDPDK in run phase by restoring from the 4th & 5th checkpoint, respectively.
 
 _**`Load memcachedKernel server with request:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/d5c8c767-7a33-4802-b152-4a3a37735665)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/b95aad44-4469-45e5-924e-4b6ecda10a39)
 
 ```
 ./memcached-kernel.sh --num-nics 1 --script memcached_kernel.sh --packet-rate 10000 --l2-size 1MB --freq 3GHz
@@ -133,7 +114,7 @@ _**`Load memcachedKernel server with request:`**_
 
 _**`Load memcachedDPDK server with request:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/6a2024ac-22fd-4072-ac0d-0be733a1c04c)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/f4347ba2-4bb9-4a82-b139-e558b769dce3)
 
 ```
 ./memcached-dpdk.sh --num-nics 1 --script memcached_dpdk.sh --packet-rate 200000 --l2-size 1MB --freq 3GHz
