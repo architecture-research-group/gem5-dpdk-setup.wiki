@@ -100,13 +100,13 @@ _**`Taking checkpoints for memcahedDPDK:`**_
 ./run-dual-dpdk.sh --take-checkpoint --num-nics 1 --script memcached_dpdk.sh --drivenode-script memcached_client_dpdk.sh --freq 3GHz
 ```
 
-### Step 6
+### Step 4
 
 Now, all checkpoints are taken. Next, we launch memcachedKernel and memcachedDPDK in run phase by restoring from the 4th & 5th checkpoint, respectively.
 
 _**`Load memcachedKernel server with request:`**_
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/b95aad44-4469-45e5-924e-4b6ecda10a39)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/2979b0ec-1537-4644-902a-b31e1c8cdc68)
 
 ```
 ./run-dual-kernel.sh --num-nics 1 --script memcached_kernel_dual.sh --drivenode-script memcached_client_kernel.sh --freq 3GHz
