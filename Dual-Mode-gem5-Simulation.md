@@ -8,8 +8,11 @@ Clone the application source code and open folder with vscode devcontainer
 ```
 git clone https://github.com/architecture-research-group/gem5-dpdk-setup
 ```
-**Note:**
-_If you are running this natively and not using vscode devcontainer, set environment variables `GIT_ROOT` and `RTE_SDK` to the root directory of gem5-dpdk-setup and `$GIT_ROOT/buildroot/packages/dpdk/dpdk-source`, respectively._
+```
+git lfs install
+```
+- download the arm bootloader `boot.arm64`, kernel image `vmlinux`, and disk image `rootfs.ext2` ([Find here](https://kansas-my.sharepoint.com/:f:/g/personal/m258a886_home_ku_edu/EheTsInu9o5AoCOuWL6-2QABOPUMmlV6vDP0Li7WSanOUQ?e=efhqXU)) to `resources-dpdk` directory.
+- If you are running this natively and not using vscode devcontainer, set environment variables `GIT_ROOT` and `RTE_SDK` to the root directory of gem5-dpdk-setup and `$GIT_ROOT/buildroot/packages/dpdk/dpdk-source`, respectively.
 
 ### Step 2 
 
