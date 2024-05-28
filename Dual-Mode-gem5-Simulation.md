@@ -77,9 +77,10 @@ _If you cannot build gem5 disk image in the devcontainer, you may consider using
 Begin gem5 simulation by taking checkpoints. _**`Three(3)`**_, _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [run-dual-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh), [run-dual-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), and [run-dual.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/run-dual.sh),  respectively.
 
 #### iperf (3 checkpoints required):
-  * _**`Two`**_ after booting Linux on both the drive node and test node. 
+  * _**`Two`**_ after booting Linux on both the [drive node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iperf-128.sh) and [test node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iperf-1.sh). 
   * _**`one`**_ on the drive node after iperf server has started and iperf client is about to begin throughput measurement. 
 
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a9556199-7792-4c6d-b984-bd919cacaa18)
 
 _**`Taking checkpoints for iperf using 128B packet:`**_
 ```
@@ -103,7 +104,7 @@ _**`Taking checkpoints for iperf using 1518B packet:`**_
 ```
 
 #### memcachedKernel (4 checkpoints required):
-  * _**`Two`**_ after booting Linux on both the drive node and test node. 
+  * _**`Two`**_ after booting Linux on both the [drive node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_client_kernel.sh) and [test node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_kernel_dual.sh). 
   * _**`one`**_ on the drive node after generating the dataset (keys and values) in the memcached_client_kernel application. 
   * _**`one`**_ in the drive node after the generated dataset is used to warm up the memcached server running in the test node.
 
@@ -116,7 +117,7 @@ _**`Taking checkpoints for memcachedKernel:`**_
 ```
 
 #### memcachedDPDK (5 checkpoints required):
-  * _**`Two`**_ after booting Linux on both the drive node and test node. 
+  * _**`Two`**_ after booting Linux on both the [drive node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_client_dpdk.sh) and [test node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/memcached_kernel_dual.sh). 
   * _**`one`**_ after starting the memcachedDPDK server application on the testnode. 
   * _**`one`**_ on the drive node after generating the dataset (keys and values) in the memcached_client_kernel application. 
   * _**`one`**_ in the drive node after the generated dataset is used to warm up the memcached server running in the test node.
