@@ -12,8 +12,8 @@
 * [Run memcached on gem5](How-to-run-memcached-on-gem5)
 * [Run memcachedKernel on real system](How-to-run-memcachedKernel-on-real-system)
 * [Run memcachedDPDK on real system](How-to-run-memcachedDPDK-on-real-system)
-<!--* [Run iperf on gem5](How-to-run-iperf-on-gem5)-->
 * [Dual Mode gem5 Simulation](Dual-Mode-gem5-Simulation)
+<!--* [Run iperf on gem5](How-to-run-iperf-on-gem5)-->
 
 **FAQs**
 
