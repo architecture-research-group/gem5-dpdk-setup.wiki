@@ -76,29 +76,29 @@ _If you cannot build gem5 disk image in the devcontainer, you may consider using
 
 Begin gem5 simulation by taking checkpoints. _**`Three(3)`**_, _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [run-dual-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh), [run-dual-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), and [run-dual.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/run-dual.sh),  respectively.
 
-#### iperf (3 checkpoints required):
-  * _**`Two`**_ after booting Linux on both the [drive node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iperf-128.sh) and [test node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iperf-1.sh). 
-  * _**`one`**_ on the drive node after iperf server has started and iperf client is about to begin throughput measurement. 
+#### iPerf (3 checkpoints required):
+  * _**`Two`**_ after booting Linux on both the [drive node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iPerf-128.sh) and [test node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iperf-1.sh). 
+  * _**`one`**_ on the drive node after iPerf server has started and iPerf client is about to begin throughput measurement. 
 
 ![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a9556199-7792-4c6d-b984-bd919cacaa18)
 
-_**`Taking checkpoints for iperf using 128B packet:`**_
+_**`Taking checkpoints for iPerf using 128B packet:`**_
 ```
 ./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-128.sh --freq 3GHz
 ```
-_**`Taking checkpoints for iperf using 256B packet:`**_
+_**`Taking checkpoints for iPerf using 256B packet:`**_
 ```
 ./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-256.sh --freq 3GHz
 ```
-_**`Taking checkpoints for iperf using 512B packet:`**_
+_**`Taking checkpoints for iPerf using 512B packet:`**_
 ```
 ./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-512.sh --freq 3GHz
 ```
-_**`Taking checkpoints for iperf using 1024B packet:`**_
+_**`Taking checkpoints for iPerf using 1024B packet:`**_
 ```
 ./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-1024.sh --freq 3GHz
 ```
-_**`Taking checkpoints for iperf using 1518B packet:`**_
+_**`Taking checkpoints for iPerf using 1518B packet:`**_
 ```
 ./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-1518.sh --freq 3GHz
 ```
@@ -132,7 +132,15 @@ _**`Taking checkpoints for memcahedDPDK:`**_
 
 ### Step 4
 
-Now, all checkpoints are taken. Next, we launch memcachedKernel and memcachedDPDK in run phase by restoring from the 4th & 5th checkpoint, respectively.
+Now, all checkpoints are taken. Next, we launch iPerf, memcachedKernel and memcachedDPDK in run phase by restoring from the 3rd, 4th & 5th checkpoint, respectively.
+
+_**`Measure achievable kernel bandwidth using iPerf (eg. using 1518B packets):`**_
+
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/0c082494-7bf0-4c37-b198-37c002af93d5)
+
+```
+./run-dual.sh --num-nics 1 --script iperf-1.sh --drivenode-script iperf-1518.sh --freq 3GHz
+```
 
 _**`Load memcachedKernel server with request:`**_
 
