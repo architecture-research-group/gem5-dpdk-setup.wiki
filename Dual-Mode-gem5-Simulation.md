@@ -74,7 +74,33 @@ _If you cannot build gem5 disk image in the devcontainer, you may consider using
 
 ### Step 3
 
-Begin gem5 simulation by taking checkpoints. _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [run-dual-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh) and [run-dual-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), respectively.
+Begin gem5 simulation by taking checkpoints. _**`Three(3)`**_, _**`Four(4)`**_ and _**`Five(5)`**_ checkpoints are taken when you execute [run-dual-kernel.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-kernel.sh), [run-dual-dpdk.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/memcached-dpdk.sh), and [run-dual.sh](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/run-scripts/run-dual.sh),  respectively.
+
+#### iperf (3 checkpoints required):
+  * _**`Two`**_ after booting Linux on both the drive node and test node. 
+  * _**`one`**_ on the drive node after iperf server has started and iperf client is about to begin throughput measurement. 
+
+
+_**`Taking checkpoints for iperf using 128B packet:`**_
+```
+./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-128.sh --freq 3GHz
+```
+_**`Taking checkpoints for iperf using 256B packet:`**_
+```
+./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-256.sh --freq 3GHz
+```
+_**`Taking checkpoints for iperf using 512B packet:`**_
+```
+./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-512.sh --freq 3GHz
+```
+_**`Taking checkpoints for iperf using 1024B packet:`**_
+```
+./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-1024.sh --freq 3GHz
+```
+_**`Taking checkpoints for iperf using 1518B packet:`**_
+```
+./run-dual.sh --take-checkpoint --num-nics 1 --script iperf-1.sh --drivenode-script iperf-1518.sh --freq 3GHz
+```
 
 #### memcachedKernel (4 checkpoints required):
   * _**`Two`**_ after booting Linux on both the drive node and test node. 
