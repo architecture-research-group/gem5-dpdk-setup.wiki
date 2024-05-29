@@ -80,7 +80,7 @@ Begin gem5 simulation by taking checkpoints. _**`Three(3)`**_, _**`Four(4)`**_ a
   * _**`Two`**_ after booting Linux on both the [drive node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iPerf-128.sh) and [test node](https://github.com/architecture-research-group/gem5-dpdk-setup/blob/main/guest-scripts/iperf-1.sh). 
   * _**`one`**_ on the drive node after iPerf server has started and iPerf client is about to begin throughput measurement. 
 
-![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/a9556199-7792-4c6d-b984-bd919cacaa18)
+![image](https://github.com/architecture-research-group/gem5-dpdk-setup/assets/103617993/79194916-f13e-44b2-b558-49d72ac60e0e)
 
 _**`Taking checkpoints for iPerf using 128B packet:`**_
 ```
