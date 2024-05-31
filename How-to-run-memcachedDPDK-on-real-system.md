@@ -32,17 +32,6 @@ Download & install DPDK source code
   ```
   install_dpdk
   ```
-#### Step 3b
-- Build DPDK
-   ```
-   cd dpdk
-   ```
-   ```
-   meson setup build && cd build && ninja && ninja install
-   ```
-   ```
-   cd .. && export RTE_SDK=$(pwd)
-   ```
 
 ### Step 4
 
